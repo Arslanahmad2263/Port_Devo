@@ -1,0 +1,515 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/images/logo.ico" type="image/x-icon" />
+    <title>Arslan Ahmad - Full Stack Developer</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2&family=Lato:wght@300&family=Poppins&family=Roboto:ital,wght@1,300&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+
+        <div class="nav-logo" class="nav-link">Developer</div>
+        <ul class="nav-menu"> 
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#languages" class="nav-link">Languages</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" style="text-align: center;">Hi, I'm <span class="highlight">Arslan Ahmad</span></h1>
+        {% for i in resu %}
+        <h2 class="hero-subtitle">{{i.language}}</h2>
+        <p class="hero-description">{{i.description}}</p>
+        <div class="hero-buttons">
+          {% endfor %}
+
+          <a href="#projects" class="btn btn-secondary">Views My Work</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          {% for about in about_info %}
+          <div class="about-text">
+            <h3>{{about.lang_name}}</h3>
+            <p>
+              Hi, I'm Arslan, a passionate and results-driven Full Stack Python
+              Developer with hands-on experience in building dynamic web
+              applications from frontend to backend. I specialize in Python,
+              Django, JavaScript, HTML/CSS, and modern tools that bring clean
+              code and scalable solutions.
+            </p>
+            <p>
+              Whether it's crafting responsive frontends or building powerful
+              APIs, I love turning ideas into functional and user-friendly
+              products. My focus is always on writing clean, maintainable code
+              and solving real-world problems with smart engineering.
+            </p>
+            <p>Frontend: HTML, CSS, JavaScript, Bootstrap, Tailwind</p>
+            <p>Backend: Python, Django, Django REST Framework</p>
+            <p>Database: PostgreSQL, MySQL, SQLite, ORM</p>
+            <p>Tools: Git, GitHub, Postman, AWS (basic)</p>
+
+            <div class="stats">
+              <div class="stat-item">
+                <h4>{{about.complete_projects}}+</h4>
+                <p>Projects Completed</p>
+              </div>
+              <div class="stat-item">
+                <h4>{{about.experience_years}}+</h4>
+                <p>Years Experience</p>
+              </div>
+              <div class="stat-item">
+                <h4>{{about.happy_clients}}%</h4>
+                <p>Client Satisfaction</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-image">
+            <!-- <div class="about-img-card"></div> -->
+            <img
+              src="{% static './images/about-image.jpeg' %}"
+              alt=""
+              class="about-img-card"
+            />
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-grid">
+          {% for skill in skill_info %}
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="{{skill.skill_icon}}"></i>
+            </div>
+            <h3>{{skill.skill_name}}</h3>
+            <p>{{skill.skill_des}}</p>
+          </div>
+          {% endfor %} {% comment %}
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fab fa-js-square"></i>
+            </div>
+            <h3>Frontend Development</h3>
+            <p>JavaScript, React, HTML5, CSS3</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3>Database</h3>
+            <p>PostgreSQL, MySQL, ORM</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fas fa-exchange-alt"></i>
+            </div>
+            <h3>REST API Development</h3>
+            <p>Django REST Framework, API Design, Authentication, JWT</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fas fa-server"></i>
+            </div>
+            <h3>Backend Development</h3>
+            <p>Python, Django</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <h3>Web Application Development</h3>
+            <p>Full-Stack Solutions</p>
+          </div>
+          {% endcomment %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages" class="languages">
+      <div class="container">
+        <h2 class="section-title">Programming Languages & Technologies</h2>
+        <div class="languages-grid">
+          {% for lang in lang_info %}
+          <div class="language-card">
+            <div class="language-icon">
+              <i class="{{lang.lang_icon}}"></i>
+            </div>
+            <h3>{{lang.lang_name}}</h3>
+            <div class="proficiency-bar">
+              <div class="proficiency-fill" style="width: 90%"></div>
+            </div>
+          </div>
+          {% endfor %} {% comment %}
+          <div class="language-card">
+            <div class="language-icon">
+              <i class="fas fa-cog"></i>
+            </div>
+            <h3>Django,RestAPIs</h3>
+            <div class="proficiency-bar">
+              <div class="proficiency-fill" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="language-card">
+            <div class="language-icon">
+              <i class="fab fa-html5"></i>
+            </div>
+            <h3>HTML5, CSS3</h3>
+            <div class="proficiency-bar">
+              <div class="proficiency-fill" style="width: 95%"></div>
+            </div>
+          </div>
+          <div class="language-card">
+            <div class="language-icon">
+              <i class="fab fa-js-square"></i>
+            </div>
+            <h3>JavaScript</h3>
+            <div class="proficiency-bar">
+              <div class="proficiency-fill" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="language-card">
+            <div class="language-icon">
+              <i class="fab fa-react"></i>
+            </div>
+            <h3>React</h3>
+            <div class="proficiency-bar">
+              <div class="proficiency-fill" style="width: 75%"></div>
+            </div>
+          </div>
+          {% endcomment %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+      <div class="container">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="experience-timeline">
+          {% for ex in experience_info %}
+
+          <div class="experience-item">
+            <div class="experience-date">
+              <span> {{ex.experience_date}} </span>
+            </div>
+            <div class="experience-content">
+              <h3>{{ex.job_title}}</h3>
+              <h4>{{ex.company_name}}</h4>
+              <p>{{ex.job_des}}</p>
+
+              <div class="experience-skills">
+                <span>{{ex.job_lang}}</span>
+                {% comment %} <span>Python</span>
+                <span>REST APIs</span>
+                <span>PostgreSQL</span>
+                <span>Git & GitHub</span> {% endcomment %}
+              </div>
+            </div>
+          </div>
+          {% endfor %} {% comment %}
+          <div class="experience-item">
+            <div class="experience-date">
+              <span>February 2024 - June 2024</span>
+            </div>
+            <div class="experience-content">
+              <div class="experience-icon">
+                <i class="fas fa-laptop-code"></i>
+              </div>
+              <h3>Full Stack Developer</h3>
+              <h4>NexSkills</h4>
+              <p>
+                Started career as a junior developer, focusing on web
+                application development using modern frameworks. Gained
+                experience in version control, agile development practices, and
+                collaborative programming while contributing to various client
+                projects.
+              </p>
+              <div class="experience-skills">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Bootstrap</span>
+                <span>GitHub</span>
+              </div>
+            </div>
+          </div>
+          {% endcomment %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-search-bar">
+          <input
+            type="text"
+            id="projectSearchInput"
+            placeholder="Search projects..."
+            onkeyup="filterProjects()"
+            style="
+              width: 100%;
+              max-width: 400px;
+              margin-top: 20px;
+              padding: 12px 16px;
+              border-right: 4px solid #007bff;
+              margin-top: 40px;
+              margin-bottom: 20px;
+              border: 1.5px solid #ccc;
+              border-radius: 25px;
+              font-size: 1rem;
+              background: #f9f9f9;
+              transition: border-color 0.2s, box-shadow 0.2s;
+              outline: none;
+              margin: 0 auto;
+              display: block;
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            "
+            onfocus="this.style.borderColor='#007bff';this.style.boxShadow='0 0 0 2px #007bff22';"
+            onblur="this.style.borderColor='#ccc';this.style.boxShadow='0 2px 8px rgba(0,0,0,0.04)';"
+          />
+        </div>
+        <br/>
+        <script>
+          function filterProjects() {
+            var input, filter, cards, cardContainer, title, i, txtValue;
+            input = document.getElementById("projectSearchInput");
+            filter = input.value.toUpperCase();
+            cardContainer = document.querySelector(".projects-grid");
+            cards = cardContainer.getElementsByClassName("project-card");
+            for (i = 0; i < cards.length; i++) {
+              title = cards[i].querySelector(".project-content h3");
+              if (title) {
+                txtValue = title.textContent || title.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                  cards[i].style.display = "";
+                } else {
+                  cards[i].style.display = "none";
+                }
+              }
+            }
+          }
+        </script>
+        <div class="projects-grid">
+          {% for pro in project_info %}
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="{{ pro.project_image.url }}"
+                alt=""
+                height="200px"
+                width="400px"
+              />
+            </div>
+            <div class="project-content">
+              <h3>{{pro.project_name}}</h3>
+              <p>{{pro.project_des}}</p>
+              <div class="project-tech">
+                <span>{{pro.project_lang}}</span>
+                {% comment %} <span>Django</span>
+                <span>React</span>
+                <span>PostgreSQL</span> {% endcomment %}
+              </div>
+              <div class="project-links">
+                {% comment %} <a href="#" class="project-link" target="_blank"
+                  ><i class="fas fa-external-link-alt"></i
+                ></a> {% endcomment %}
+                <a href="{{pro.project_link}}" class="project-link" target="_blank"
+                  ><i class="fab fa-github"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          {% endfor %} {% comment "" %}
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="{% static './images/about-image.jpeg' %}"
+                alt=""
+                height="200px"
+                width="400px"
+              />
+            </div>
+            <div class="project-content">
+              <h3>Portfolio Dashboard</h3>
+              <p>Beautiful dashboard for managing investment portfolios</p>
+              <div class="project-tech">
+                <span>Flask</span>
+                <span>Vue.js</span>
+                <span>Chart.js</span>
+                <span>MongoDB</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link"
+                  ><i class="fas fa-external-link-alt"></i
+                ></a>
+                <a href="#" class="project-link"
+                  ><i class="fab fa-github"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <img
+                src="{% static './images/about-image.jpeg' %}"
+                alt=""
+                height="200px"
+                width="400px"
+              />
+            </div>
+            <div class="project-content">
+              <h3>Task Management App</h3>
+              <p>Collaborative task management with real-time updates</p>
+              <div class="project-tech">
+                <span>FastAPI</span>
+                <span>React</span>
+                <span>WebSocket</span>
+                <span>Redis</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link"
+                  ><i class="fas fa-external-link-alt"></i
+                ></a>
+                <a href="#" class="project-link"
+                  ><i class="fab fa-github"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          {% endcomment %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-content">
+          <div class="contact-info">
+            <h3>Let's Work Together</h3>
+            <p>
+              I'm always open to discussing new opportunities and interesting
+              projects. Let's create something amazing together!
+            </p>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>arslanahmad2263@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+92 322-8474663</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Lahore District, Punjab, Pakistan</span>
+            </div>
+            <div class="social-links">
+              <a
+                href="https://www.linkedin.com/in/mr-arslanahmad/"
+                class="social-link" target="_blank"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a href="https://github.com/Arslanahmad2263" class="social-link" target="_blank"
+                ><i class="fab fa-github"></i
+              ></a>
+            </div>
+          </div>
+          <form class="contact-form" method="POST" action="{% url 'contact' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+              <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="text"
+                name="subject"
+                placeholder="Subject"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                name="message"
+                placeholder="Your Message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer">
+        {% for footer in footer_info  %}
+      <div class="container">
+        <p><a href="{% url 'admin:index' %}">&copy;</a>{{footer.footer_copyright}}</p>
+      </div>
+      {% endfor %}
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+  </body>
+</html>
